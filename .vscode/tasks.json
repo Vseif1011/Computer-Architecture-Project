@@ -1,0 +1,69 @@
+{
+    "tasks": [
+        {
+            "label": "Build benchmark",
+            "type": "shell",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-std=c++17",
+                "-O2",
+                "-g",
+                "-fopenmp",
+                "${workspaceFolder}\\benchmark.cpp",
+                "-o",
+                "${workspaceFolder}\\benchmark.exe",
+                "-I",
+                "${workspaceFolder}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Full flags for benchmark.cpp (OpenMP + C++17 filesystem)."
+        },
+        {
+            "label": "Run benchmark",
+            "type": "shell",
+            "command": "benchmark.exe",
+            "dependsOn": [
+                "Build benchmark"
+            ],
+            "dependsOrder": "sequence",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "Build then run benchmark in project root (needs image.jpg)."
+        },
+        {
+            "label": "C/C++: g++.exe build active file",
+            "type": "cppbuild",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-std=c++17",
+                "-g",
+                "-fopenmp",
+                "${file}",
+                "-o",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "-I",
+                "${fileDirname}"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Build current .cpp — includes -std=c++17 and -fopenmp for OMP-based files."
+        }
+    ],
+    "version": "2.0.0"
+}
