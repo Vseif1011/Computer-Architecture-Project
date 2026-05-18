@@ -120,7 +120,7 @@ int main() {
     cout << chrono::duration<double>(end-start).count() << "s\n";
 
     stbi_write_png("out.png", width, height, channels, output.data(), width*channels);
-
+    stbi_write_png("small.png", width/2,height/2,channels,small.data(),(width/2) * channels);
     stbi_image_free(img);
     return 0;
 }
